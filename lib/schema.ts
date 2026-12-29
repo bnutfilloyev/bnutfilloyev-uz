@@ -67,7 +67,8 @@ export const homeGraph = () => ({
   '@context': 'https://schema.org',
   '@graph': [
     website,
-    basics,
+    // The same words as the first screen of the home page.
+    { ...basics, description: 'Lead AI Engineer at AI Implementation Group in Tashkent, Uzbekistan. Before that, a core engineer on MyID and PalmID.' },
     {
       '@type': 'CreativeWork',
       name: 'Bitta dubl',
