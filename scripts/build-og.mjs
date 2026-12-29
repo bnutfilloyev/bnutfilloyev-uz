@@ -7,7 +7,7 @@ import { runChrome } from './chrome.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const cards = [
-  ['og/home.html', 'app/opengraph-image.png'],
+  ['og/home.html', 'public/opengraph-image.png'],
   ['og/mlgap.html', 'app/mlgap/opengraph-image.png'],
 ]
 

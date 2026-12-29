@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import { slidesAvailable } from '@/lib/mlgap'
+import { author, ld } from '@/lib/schema'
+import { UPDATED } from '@/lib/site'
+import { closing, lessons, steps, talk, TALK_TITLE } from '@/lib/talk'
 import { Space_Grotesk } from 'next/font/google'
 import s from './mlgap.module.css'
 
@@ -11,8 +14,9 @@ const grotesk = Space_Grotesk({
   display: 'swap',
 })
 
-const TITLE = '99.9% in the Lab. 19 Million in Real Life. — Bekhruz Nutfilloev'
-const DESCRIPTION = 'Slides and resources from the ML Gap talk at Techstars Startup Week Tashkent.'
+const TITLE = '99.9% in the Lab. 19 Million in Real Life. Talk by Bekhruz Nutfilloev'
+const DESCRIPTION =
+  'Slides and text: why 99.9% accuracy is not enough, false accept and false reject, APCER and BPCER, and how face checks are attacked and defended.'
 const URL = 'https://bnutfilloyev.uz/mlgap'
 const TELEGRAM = 'https://t.me/bnutfilloyev'
 const LINKEDIN = 'https://linkedin.com/in/bnutfilloyev'
@@ -20,7 +24,7 @@ const LINKEDIN = 'https://linkedin.com/in/bnutfilloyev'
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: URL },
+  alternates: { canonical: URL, types: { 'text/markdown': `${URL}.md` } },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
@@ -30,9 +34,24 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@bnutfilloyev',
     title: TITLE,
     description: DESCRIPTION,
   },
+}
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: TALK_TITLE,
+  description: DESCRIPTION,
+  url: URL,
+  image: 'https://bnutfilloyev.uz/mlgap/opengraph-image.png',
+  inLanguage: 'en',
+  datePublished: '2026-11-24',
+  dateModified: UPDATED['/mlgap'],
+  author,
+  about: ['Face recognition', 'Liveness detection', 'False accept rate', 'False reject rate', 'APCER', 'BPCER', 'Palm vein recognition'],
 }
 
 export const viewport: Viewport = {
@@ -49,19 +68,6 @@ const channels = [
   { name: 'X',         href: 'https://x.com/bnutfilloyev' },
   { name: 'Telegram',  href: TELEGRAM },
   { name: 'LinkedIn',  href: LINKEDIN },
-]
-
-const steps = [
-  { n: '01', name: 'Capture',  q: 'Is the frame usable?',   d: 'Blur, light, pose.' },
-  { n: '02', name: 'Liveness', q: 'Is it a live person?',   d: 'Not paper, screen, mask or deepfake.' },
-  { n: '03', name: 'Match',    q: 'Is it you?',             d: 'Compared with your reference photo.' },
-  { n: '04', name: 'Decision', q: 'Yes, no, or try again.', d: 'The threshold decides.' },
-]
-
-const lessons = [
-  'Metrics are not the product.',
-  'Your users are not your test set.',
-  'Your most motivated user is a fraudster.',
 ]
 
 type Resource = { name: string; desc: string; href: string; host: string }
@@ -119,6 +125,7 @@ export default function MlGap() {
 
   return (
     <div className={`${s.page} ${grotesk.variable}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(articleLd)} />
       <header className={s.hero}>
         <div className={s.container}>
           <p className={s.eyebrow}>
@@ -212,9 +219,34 @@ export default function MlGap() {
             <h2 id="lessons" className={s.h2}>Three lessons</h2>
             <ul className={s.lessons}>
               {lessons.map(l => (
-                <li key={l} className={s.lesson}>{l}</li>
+                <li key={l.head} className={s.lesson}>{l.head}</li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section className={s.section} aria-labelledby="text">
+          <div className={s.container}>
+            <h2 id="text" className={s.h2}>The talk in text</h2>
+            <div className={s.text}>
+              {talk.map(t => (
+                <section key={t.id} id={t.id} className={s.part}>
+                  <h3 className={s.partHead}>{t.heading}</h3>
+                  {t.paras.map(p => <p key={p}>{p}</p>)}
+                  {t.rows && (
+                    <table className={s.table}>
+                      <thead><tr>{t.rows.head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                      <tbody>
+                        {t.rows.body.map(([a, b]) => <tr key={a}><th scope="row">{a}</th><td>{b}</td></tr>)}
+                      </tbody>
+                    </table>
+                  )}
+                  {t.after && <p>{t.after}</p>}
+                </section>
+              ))}
+              <p className={s.closing}>{closing}</p>
+              <p className={s.added}>Text version added on 30 December 2026.</p>
+            </div>
           </div>
         </section>
 
@@ -234,6 +266,9 @@ export default function MlGap() {
           <a href={TELEGRAM} target="_blank" rel="noopener noreferrer" className={s.ask}>
             Questions? <span className={s.cyan}>Ask me on Telegram</span>
           </a>
+          <Link href="/about" className={s.home}>
+            About Bekhruz
+          </Link>
           <Link href="/" className={s.home}>
             bnutfilloyev.uz
           </Link>

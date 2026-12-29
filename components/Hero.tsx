@@ -29,7 +29,7 @@ function useScramble(text: string, delay = 300) {
 const facts = [
   { value: '5+ years', label: 'Experience' },
   { value: '10M+',     label: 'MyID requests a month' },
-  { value: '50+',      label: 'Banks served' },
+  { value: '19M+',     label: 'People use MyID' },
   { value: '99.7%',    label: 'Biometric accuracy' },
 ]
 
@@ -41,14 +41,14 @@ export default function Hero() {
     <section className="hero" id="home">
       <div className="wrap">
         <h1 className="hero-name" style={{ fontFamily: 'var(--font-serif)' }} aria-label="Bekhruz Nutfilloev">
-          <span className="line-1" aria-hidden="true">{first}</span>
+          <span className="line-1" aria-hidden="true">{first}</span>{' '}
           <span className="line-2" aria-hidden="true">{last}</span>
         </h1>
 
         <div className="hero-bottom">
           <p className="hero-role">
-            <strong>Machine Learning Engineer</strong> — building production AI
-            at national scale. Tashkent, Uzbekistan.
+            <strong>Lead AI Engineer at AI Implementation Group</strong> in Tashkent,
+            Uzbekistan. Before that, a core engineer on MyID and PalmID.
           </p>
           <div className="hero-actions">
             <a href="#work" className="btn btn-primary">View work</a>

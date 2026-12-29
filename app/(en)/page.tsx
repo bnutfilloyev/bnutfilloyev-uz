@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Cursor  from '@/components/Cursor'
 import Nav     from '@/components/Nav'
 import Hero    from '@/components/Hero'
@@ -7,6 +8,8 @@ import Skills  from '@/components/Skills'
 import Resume  from '@/components/Resume'
 import Contact from '@/components/Contact'
 import Footer  from '@/components/Footer'
+import { homeGraph, ld } from '@/lib/schema'
+import { SITE } from '@/lib/site'
 
 // Fetched straight from GitHub (not via our own /api route, which isn't reachable at build time).
 async function getGitHubStats() {
@@ -25,21 +28,8 @@ async function getGitHubStats() {
   }
 }
 
-const personJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Bekhruz Nutfilloev',
-  url: 'https://bnutfilloyev.uz',
-  jobTitle: 'Lead AI Engineer',
-  worksFor: { '@type': 'Organization', name: 'AI Implementation Group' },
-  address: { '@type': 'PostalAddress', addressLocality: 'Tashkent', addressCountry: 'UZ' },
-  sameAs: [
-    'https://www.instagram.com/bnutfilloyev/',
-    'https://x.com/bnutfilloyev',
-    'https://t.me/bnutfilloyev',
-    'https://linkedin.com/in/bnutfilloyev',
-    'https://github.com/bnutfilloyev',
-  ],
+export const metadata: Metadata = {
+  alternates: { canonical: '/', types: { 'text/markdown': `${SITE}/index.md` } },
 }
 
 export default async function Home() {
@@ -47,10 +37,7 @@ export default async function Home() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(homeGraph())} />
       <Cursor />
       <Nav />
       <main>

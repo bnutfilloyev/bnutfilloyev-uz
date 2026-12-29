@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { jobs } from '@/lib/career'
 import Reveal from './Reveal'
 
 export default function Resume() {
@@ -14,44 +15,7 @@ export default function Resume() {
           <Reveal>
             <p className="resume-col-head" style={{ fontFamily: 'var(--font-mono)' }}>Work history</p>
             <ul className="exp-list">
-              {[
-                {
-                  date: 'January 2025 — Present',
-                  role: 'Lead AI Engineer',
-                  org: 'AI Implementation Group',
-                  desc: 'Architect and deploy production ML models for enterprise-scale AI solutions. Design MLOps pipelines for automated model training, testing, deployment, and monitoring.',
-                },
-                {
-                  date: 'January — September 2025',
-                  role: 'Lead AI Engineer',
-                  org: 'Robocontest.uz',
-                  desc: 'Computer vision for autonomous robotics platform supporting 500+ participants. Real-time object detection optimized for embedded hardware.',
-                },
-                {
-                  date: 'September 2024 — November 2025',
-                  role: 'CEO & Founder',
-                  org: 'Proxora Global LLC',
-                  desc: 'Founded IT consulting firm, AI-powered digital transformation for 15+ enterprise clients.',
-                },
-                {
-                  date: 'November 2021 — January 2025',
-                  role: 'Machine Learning Engineer & Researcher',
-                  org: 'UZINFOCOM LLC',
-                  desc: 'Core engineer on MyID facial recognition (50+ banks, 10M+ monthly requests, 99.7% accuracy). PalmID C/C++ SDK: 60% inference speedup via TensorRT. ArcFace/FaceNet on edge with 8× memory reduction.',
-                },
-                {
-                  date: 'May — August 2021',
-                  role: 'Computer Vision Engineer',
-                  org: 'TASS Vision',
-                  desc: 'Object detection on NVIDIA Jetson at 30 FPS. 45% latency reduction via CUDA optimization.',
-                },
-                {
-                  date: 'January — July 2021',
-                  role: 'Machine Learning Engineer Intern',
-                  org: 'TTSUzbekistan',
-                  desc: 'Automatic speech recognition for Uzbek with SOVA ASR — 92% word accuracy.',
-                },
-              ].map((e) => (
+              {jobs.map((e) => (
                 <li key={e.date} className="exp-item">
                   <p className="exp-date" style={{ fontFamily: 'var(--font-mono)' }}>{e.date}</p>
                   <p className="exp-role">{e.role}</p>
@@ -66,7 +30,7 @@ export default function Resume() {
             <p className="resume-col-head" style={{ fontFamily: 'var(--font-mono)' }}>Education</p>
             <ul className="exp-list">
               {[
-                { date: '2020 — 2024', role: 'B.Sc. Software Engineering', org: 'Tashkent University of Information Technology' },
+                { date: '2020 — 2024', role: 'B.Sc. Software Engineering', org: 'Tashkent University of Information Technologies' },
                 { date: '2022 — 2023', role: 'B.Eng. Artificial Intelligence', org: 'Innopolis University' },
               ].map(e => (
                 <li key={e.date} className="exp-item">

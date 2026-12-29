@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Reveal from './Reveal'
 
 interface GitHubStats { repos: number; followers: number }
@@ -13,22 +14,25 @@ export default function About({ stats }: { stats: GitHubStats | null }) {
         <div className="about-grid">
           <Reveal className="about-text">
             <p>
-              I&apos;m a <strong>Machine Learning Engineer</strong> with 5+ years of experience
-              building production AI trusted at national scale. My work lives at the intersection
-              of computer vision, biometrics, and edge AI — engineering systems that operate
-              reliably under real-world constraints, not just in notebooks.
+              I&apos;m Bekhruz Nutfilloev (Bexruz Nutfilloyev in Uzbek), <strong>Lead AI Engineer</strong> at
+              AI Implementation Group in Tashkent, with 5+ years of machine learning in production.
+              I work on face and palm recognition, computer vision and edge AI: systems that have to
+              hold up in real life, not just in notebooks.
             </p>
             <p>
-              At <strong>UZINFOCOM LLC</strong>, I was a core engineer on MyID and PalmID — biometric
-              platforms embedded in Uzbekistan&apos;s banking infrastructure. That meant adversarial conditions,
-              regulatory compliance, encrypted model deployment on IoT devices, and latency
-              budgets measured in milliseconds.
+              At <strong>UZINFOCOM LLC</strong>, I was a core engineer on MyID, the face check that banks
+              and payment services in Uzbekistan use, and on PalmID, which reads the veins in your palm. That meant
+              fraudsters, regulation, encrypted models on small devices and answers in milliseconds.
             </p>
             <p>
               I hold degrees in <strong>Software Engineering</strong> (TUIT) and
               <strong> Artificial Intelligence</strong> (Innopolis University), and have won three
-              national and international AI competitions. Today I work at AI Implementation Group
-              and build side projects that push the boundaries of what&apos;s possible.
+              national and international AI competitions.
+            </p>
+            <p>
+              <Link href="/about" className="about-more">Full profile, talks and a short bio</Link>, also{' '}
+              <Link href="/uz" className="about-more" hrefLang="uz" lang="uz">oʻzbekcha</Link> and{' '}
+              <Link href="/ru" className="about-more" hrefLang="ru" lang="ru">на русском</Link>.
             </p>
           </Reveal>
 

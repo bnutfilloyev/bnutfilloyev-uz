@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Cormorant_Garamond, Inter, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
-import './globals.css'
+import '@/app/globals.css'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -22,31 +22,39 @@ const mono = JetBrains_Mono({
   display: 'swap',
 })
 
-export const metadata: Metadata = {
+const CARD = {
+  url: '/opengraph-image.png',
+  width: 1200,
+  height: 630,
+  alt: 'Bekhruz Nutfilloev, Lead AI Engineer in Tashkent. Face and palm recognition that works outside the lab.',
+}
+
+export const rootMetadata: Metadata = {
   metadataBase: new URL('https://bnutfilloyev.uz'),
   title: 'Bekhruz Nutfilloev, Lead AI Engineer',
-  alternates: { canonical: '/' },
   description:
-    'Machine Learning Engineer with 5+ years building production AI at scale. Core engineer on the MyID biometric platform — 10M+ monthly requests across 50+ banks in Uzbekistan.',
+    'Bekhruz Nutfilloev (Bexruz Nutfilloyev) is Lead AI Engineer in Tashkent: face and palm recognition, liveness detection, edge AI. Before that, MyID and PalmID.',
   authors: [{ name: 'Bekhruz Nutfilloev' }],
-  keywords: ['Machine Learning', 'AI Engineer', 'Computer Vision', 'Biometrics', 'Tashkent', 'Uzbekistan'],
   openGraph: {
     title: 'Bekhruz Nutfilloev, Lead AI Engineer',
     description: 'Face and palm recognition, computer vision and edge AI that work outside the lab.',
     type: 'website',
     url: 'https://bnutfilloyev.uz',
     siteName: 'Bekhruz Nutfilloev',
+    images: [CARD],
   },
   twitter: {
     card: 'summary_large_image',
     site: '@bnutfilloyev',
     title: 'Bekhruz Nutfilloev, Lead AI Engineer',
+    images: [CARD],
   },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/** One per language, so <html lang> is right on every page (see the layout.tsx files in app/). */
+export function RootShell({ lang, children }: { lang: 'en' | 'uz' | 'ru'; children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable} ${mono.variable}`}>
+    <html lang={lang} className={`${cormorant.variable} ${inter.variable} ${mono.variable}`}>
       <body style={{ fontFamily: 'var(--font-sans)' }}>
         {children}
         <Analytics />

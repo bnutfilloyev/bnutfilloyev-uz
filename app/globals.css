@@ -237,6 +237,8 @@ a.proj-link:hover { color: var(--fg); border-color: var(--line-2); }
 .about-text p { font-size: 16px; color: var(--fg-2); line-height: 1.8; margin-bottom: 20px; font-weight: 300; }
 .about-text p:last-child { margin-bottom: 0; }
 .about-text strong { color: var(--fg); font-weight: 500; }
+.about-more { color: var(--fg); border-bottom: 1px solid var(--line-2); transition: border-color .2s; }
+.about-more:hover { border-color: var(--gold); }
 .about-facts { list-style: none; }
 .about-fact { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
 .about-fact:first-child { border-top: 1px solid var(--line); }
