@@ -1,3 +1,4 @@
+import { moreProjects } from '@/lib/projects'
 import Reveal from './Reveal'
 
 const projects = [
@@ -119,6 +120,21 @@ export default function Work() {
             </Reveal>
           ))}
         </ul>
+
+        <Reveal className="more-work">
+          <h3 className="more-title" style={{ fontFamily: 'var(--font-serif)' }}>More things I have shipped</h3>
+          <ul className="more-list">
+            {moreProjects.map(p => (
+              <li key={p.name}>
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="more-link">
+                  <span className="more-year" style={{ fontFamily: 'var(--font-mono)' }}>{p.year}</span>
+                  <span className="more-name">{p.name}</span>
+                  <span className="more-desc">{p.desc}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   )

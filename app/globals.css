@@ -218,6 +218,19 @@ a.proj-link:hover { color: var(--fg); border-color: var(--line-2); }
   opacity: 0; transform: translate(-6px, 2px); transition: opacity .25s, transform .25s;
 }
 
+.more-work { margin-top: 88px; }
+.more-title { font-style: italic; font-weight: 300; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; margin-bottom: 20px; }
+.more-list { list-style: none; border-top: 1px solid var(--line); }
+.more-link {
+  display: grid; grid-template-columns: 84px 190px 1fr; gap: 0 32px; align-items: baseline;
+  padding: 16px 0; border-bottom: 1px solid var(--line); transition: border-color .2s;
+}
+.more-link:hover { border-bottom-color: var(--line-2); }
+.more-year { font-size: 11px; color: var(--fg-3); letter-spacing: .04em; }
+.more-name { font-size: 16px; }
+.more-link:hover .more-name { color: var(--gold); }
+.more-desc { font-size: 13px; color: var(--fg-2); line-height: 1.6; }
+
 /* ─── ABOUT ──────────────────────────────── */
 .about { padding: 120px 0; background: var(--bg-1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 56px; }
@@ -313,6 +326,9 @@ a.proj-link:hover { color: var(--fg); border-color: var(--line-2); }
   .project-meta { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 14px; padding-top: 0; }
   .project-links-meta { margin-top: 0; }
   .project-arrow { display: none; }
+  .more-link { grid-template-columns: 1fr auto; row-gap: 4px; }
+  .more-year { order: 1; }
+  .more-desc { grid-column: 1 / -1; order: 2; }
   .hero-meta { grid-template-columns: 1fr 1fr; row-gap: 28px; }
 }
 @media (max-width: 768px) {
