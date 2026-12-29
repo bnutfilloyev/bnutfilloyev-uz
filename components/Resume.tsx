@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Reveal from './Reveal'
 
 export default function Resume() {
@@ -88,6 +89,15 @@ export default function Resume() {
                   <p className="exp-org">{e.org}</p>
                 </li>
               ))}
+            </ul>
+
+            <p className="resume-col-head" style={{ fontFamily: 'var(--font-mono)', marginTop: 40 }}>Speaking</p>
+            <ul className="exp-list">
+              <li className="exp-item">
+                <p className="exp-date" style={{ fontFamily: 'var(--font-mono)' }}>24 November 2026</p>
+                <p className="exp-role"><Link href="/mlgap">99.9% in the Lab. 19 Million in Real Life. ↗</Link></p>
+                <p className="exp-org">Techstars Startup Week Tashkent</p>
+              </li>
             </ul>
           </Reveal>
         </div>

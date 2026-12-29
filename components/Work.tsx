@@ -2,6 +2,16 @@ import Reveal from './Reveal'
 
 const projects = [
   {
+    num: '00',
+    name: 'Bitta dubl, a 3D film in the browser',
+    desc: 'A gift for the Uzbek film director Sarvar Karimov. The camera travels through twelve sets, one for each part of his work, in a single unbroken take that plays as you scroll. I built and lit the sets in Blender, and the sound is generated live in the browser.',
+    tags: ['Three.js', 'Blender', 'GLSL', 'Web Audio', 'TypeScript'],
+    year: '2026',
+    cat: 'Creative code',
+    link: 'https://sk.bnutfilloyev.uz',
+    org: null,
+  },
+  {
     num: '01',
     name: 'MyID — National Biometric Platform',
     desc: 'End-to-end facial recognition pipeline deployed across 50+ banks nationwide. Processes 10M+ authentication requests monthly at 99.7% accuracy with sub-200ms latency. Liveness detection achieving 98.5% anti-spoofing accuracy.',
@@ -59,6 +69,16 @@ const projects = [
     year: '2024–2025',
     cat: 'Venture',
     link: null,
+    org: null,
+  },
+  {
+    num: '07',
+    name: 'crt-c100-python',
+    desc: 'Open-source Python library for the CRT C100-B11 bill acceptor. It speaks the CCNet protocol directly over serial, so kiosks no longer need the vendor\'s closed driver.',
+    tags: ['Python', 'CCNet', 'Serial'],
+    year: '2026',
+    cat: 'Open source',
+    link: 'https://github.com/bnutfilloyev/crt-c100-python',
     org: null,
   },
 ]

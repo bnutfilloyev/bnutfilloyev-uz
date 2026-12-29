@@ -24,22 +24,23 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://bnutfilloyev.uz'),
-  title: 'Bekhruz Nutfilloev — Machine Learning Engineer',
+  title: 'Bekhruz Nutfilloev, Lead AI Engineer',
   alternates: { canonical: '/' },
   description:
     'Machine Learning Engineer with 5+ years building production AI at scale. Core engineer on the MyID biometric platform — 10M+ monthly requests across 50+ banks in Uzbekistan.',
   authors: [{ name: 'Bekhruz Nutfilloev' }],
   keywords: ['Machine Learning', 'AI Engineer', 'Computer Vision', 'Biometrics', 'Tashkent', 'Uzbekistan'],
   openGraph: {
-    title: 'Bekhruz Nutfilloev — Machine Learning Engineer',
-    description: 'Building production AI at scale — biometric systems, computer vision, edge AI.',
+    title: 'Bekhruz Nutfilloev, Lead AI Engineer',
+    description: 'Face and palm recognition, computer vision and edge AI that work outside the lab.',
     type: 'website',
     url: 'https://bnutfilloyev.uz',
+    siteName: 'Bekhruz Nutfilloev',
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     site: '@bnutfilloyev',
-    title: 'Bekhruz Nutfilloev — Machine Learning Engineer',
+    title: 'Bekhruz Nutfilloev, Lead AI Engineer',
   },
 }
 
