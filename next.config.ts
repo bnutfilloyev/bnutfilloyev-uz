@@ -31,9 +31,6 @@ const nextConfig: NextConfig = {
       fallback: [],
     }
   },
-  async headers() {
-    return [{ source: '/:path((?!api/|_next/)[^.]*)', headers: [{ key: 'Vary', value: 'rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept' }] }]
-  },
 }
 
 export default nextConfig
