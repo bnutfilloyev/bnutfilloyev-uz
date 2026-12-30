@@ -15,15 +15,16 @@ export const CHANNELS = [
 
 /**
  * When the words on each page last really changed (sitemap lastmod, dateModified).
+ * Full date, time and time zone: Google rejects a bare date in ProfilePage.
  * Search engines stop trusting these dates if they move without a real change.
  */
 export const UPDATED = {
-  '/': '2026-12-30',
-  '/about': '2026-12-30',
-  '/uz': '2026-12-30',
-  '/ru': '2026-12-30',
-  '/mlgap': '2026-12-30',
-  '/privacy': '2026-12-30',
+  '/': '2026-12-30T00:57:17+05:00',
+  '/about': '2026-12-30T00:57:17+05:00',
+  '/uz': '2026-12-30T00:57:17+05:00',
+  '/ru': '2026-12-30T00:57:17+05:00',
+  '/mlgap': '2026-12-30T00:57:17+05:00',
+  '/privacy': '2026-12-30T00:57:17+05:00',
 } as const
 
 export type PagePath = keyof typeof UPDATED

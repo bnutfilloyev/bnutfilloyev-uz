@@ -48,7 +48,7 @@ const articleLd = {
   url: URL,
   image: 'https://bnutfilloyev.uz/mlgap/opengraph-image.png',
   inLanguage: 'en',
-  datePublished: '2026-11-24',
+  datePublished: '2026-11-24T13:30:00+05:00',
   dateModified: UPDATED['/mlgap'],
   author,
   about: ['Face recognition', 'Liveness detection', 'False accept rate', 'False reject rate', 'APCER', 'BPCER', 'Palm vein recognition'],
