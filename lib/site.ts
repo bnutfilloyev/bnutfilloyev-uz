@@ -19,12 +19,12 @@ export const CHANNELS = [
  * Search engines stop trusting these dates if they move without a real change.
  */
 export const UPDATED = {
-  '/': '2026-12-30T00:57:17+05:00',
+  '/': '2026-12-30T15:24:31+05:00',
   '/about': '2026-12-30T00:57:17+05:00',
   '/uz': '2026-12-30T00:57:17+05:00',
   '/ru': '2026-12-30T00:57:17+05:00',
   '/mlgap': '2026-12-30T00:57:17+05:00',
-  '/privacy': '2026-12-30T00:57:17+05:00',
+  '/privacy': '2026-12-30T15:24:31+05:00',
 } as const
 
 export type PagePath = keyof typeof UPDATED
